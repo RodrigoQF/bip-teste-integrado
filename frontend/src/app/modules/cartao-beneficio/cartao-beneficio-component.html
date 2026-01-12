@@ -1,0 +1,98 @@
+<div>
+  <div class="beneficio-card-container">
+
+    <!-- Informações cadastrais -->
+    <div class="display justify">
+      <div class="display">
+        <p>Nome: </p>
+        <p class="field-box">{{usuario?.nome}}</p>
+      </div>
+
+      <div class="display">
+        <p>Idade: </p>
+        <p class="field-box">{{usuario?.idade}}</p>
+      </div>
+
+      <div class="display">
+        <p>Sexo: </p>
+        <p class="field-box">{{usuario?.sexo}}</p>
+      </div>
+    </div>
+
+  <!-- Informacoes do beneficio -->
+  <h2> Seus benefícios</h2>
+  <div class="beneficio-card-container">
+
+      <!-- Disclaimer para caso cliente nao possua beneficio -->
+      <div *ngIf="!possuiBeneficio" class="disclaimer">
+        Você não possúi nenhum benefício registrado.
+      </div>
+
+      <div class="beneficio-grid">
+        <!-- Lógica para exibir beneficios registradas -->
+        <div *ngFor="let beneficio of cartaoBeneficio.beneficios" class="beneficio-cell">
+          <span class="beneficio-name">{{beneficio.nome}}</span>
+          <span class="beneficio-name">{{beneficio.descricao}}</span>
+          <span class="beneficio-name">{{beneficio.valor}}</span>
+          <button class="beneficio-info" (click)="abrirModalEditar('info', beneficio)">✎</button>
+        </div>
+        <!-- Sempre após a lista de beneficio irá exibir a opção de adicionar beneficio -->
+        <div class="beneficio-cell vazio">
+          <button class="beneficio-adicionar" (click)="abrirModalAdicionar('add')">+</button>
+          <p>Adicionar benefício</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal informações-->
+  <div *ngIf="tipoModal === 'info'" class="modal-overlay">
+    <div class="modal-content">
+      <h2>Detalhes do Benefício</h2>
+
+      <!-- Bloco para quando clicar em uma beneficio -->
+      <div *ngIf="!transferindoBeneficio">
+        <p><strong>Nome:</strong> {{ beneficioSelecionado.nome }}</p>
+        <p><strong>Descrição:</strong> {{ beneficioSelecionado.descricao }}</p>
+        <p><strong>Valor:</strong> {{ beneficioSelecionado.valor }}</p>
+        <div class="botoes-modal">
+          <button (click)="transferirModal()">Transferir</button>
+          <button (click)="excluirbeneficio()">Excluir</button>
+          <button (click)="fecharModal()">Fechar</button>
+        </div>
+      </div>
+
+      <!-- Ao clicar em 'transferir' os campos viram inputs para transferência -->
+      <div *ngIf="transferindoBeneficio" style="display: grid;">
+        <form #beneficioForm="ngForm" (ngSubmit)="transferirBeneficio(beneficioForm)">
+        <label>Benefício de destino:</label>
+        <select name="toId" ngModel required>
+          <option *ngFor="let b of beneficiosParaTransferir" [value]="b.id">{{b.nome}}</option>
+        </select>
+        <label>Valor a transferir:</label>
+        <input type="number" name="amount" placeholder="Valor" ngModel required>
+        <div class="botoes-modal">
+          <button type="submit" [disabled]="!beneficioForm.form.valid">Transferir</button>
+          <button type="button" (click)="fecharModal()">Fechar</button>
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal adicionar-->
+  <div *ngIf="tipoModal === 'add'" class="modal-overlay">
+    <div class="modal-content">
+      <h2>Adicionar Benefício</h2>
+      <form #beneficioForm="ngForm" (ngSubmit)="adicionarBeneficio(beneficioForm)">
+        <input type="text" name="nome" placeholder="Nome do benefício" ngModel required><br><br>
+        <input type="text" name="descricao" placeholder="Descrição do benefício" ngModel required><br><br>
+        <input type="number" name="valor" placeholder="Valor do benefício" ngModel required><br><br>
+        <div class="botoes-modal">
+          <button type="submit" [disabled]="!beneficioForm.form.valid">Salvar</button>
+          <button type="button" (click)="fecharModal()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

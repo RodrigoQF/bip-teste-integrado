@@ -1,0 +1,13 @@
+com\example\backend\controller\BeneficioController.class
+com\example\backend\controller\ClienteController.class
+com\example\backend\exception\BusinessException.class
+com\example\backend\repository\BeneficioRepository.class
+com\example\backend\service\BeneficioService.class
+com\example\backend\BackendApplication.class
+com\example\backend\entity\ClienteEntity.class
+com\example\backend\exception\GlobalExceptionHandler.class
+com\example\backend\service\ClienteService.class
+com\example\backend\entity\BeneficioEntity.class
+com\example\backend\exception\ErrorResponse.class
+com\example\backend\config\OpenApiConfig.class
+com\example\backend\repository\ClienteRepository.class

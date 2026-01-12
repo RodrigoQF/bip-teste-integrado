@@ -1,0 +1,13 @@
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\repository\ClienteRepository.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\entity\BeneficioEntity.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\service\ClienteService.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\config\OpenApiConfig.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\controller\ClienteController.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\exception\BusinessException.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\exception\ErrorResponse.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\BackendApplication.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\exception\GlobalExceptionHandler.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\repository\BeneficioRepository.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\entity\ClienteEntity.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\service\BeneficioService.java
+C:\WorkSpace\bip-teste-integrado\backend-module\src\main\java\com\example\backend\controller\BeneficioController.java
